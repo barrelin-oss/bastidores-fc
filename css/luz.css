@@ -1,0 +1,129 @@
+/* Bastidores FC — uso privado, estudo. Não distribuir. */
+/* Camada de luz: leva a linguagem da abertura (fundo escuro, linhas e pontos de luz) a todas as telas.
+   Vem depois de estilo.css, que cuida de medidas e posições; aqui ficam só cor, traço e brilho.
+   Sem desfoque nem animação contínua, para não pesar no iPad. */
+:root {
+  --fundo: #050b13;
+  --painel: #0a1420;
+  --destaque: #112031;
+  --linha: #1d3044;
+  --texto: #eaf2f8;
+  --suave: #93a9bc;
+  --traco: #7fa3c4;
+  --zona-sobe: #0c2a26;
+  --zona-meio: #10263f;
+  --zona-cai: #33191f;
+  --sombra-1: none;
+  --sombra-2: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --borda-luz: linear-gradient(90deg, transparent, color-mix(in srgb, var(--clube) 60%, var(--traco)) 18%, rgba(127, 163, 196, 0.25) 60%, transparent);
+}
+
+/* Fundo: a malha da abertura, que some para baixo, com a cor do clube no alto */
+body { background: var(--fundo); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(70% 46% at 50% 0, color-mix(in srgb, var(--clube) 15%, transparent), transparent),
+    linear-gradient(180deg, transparent 20%, var(--fundo) 88%),
+    repeating-linear-gradient(90deg, rgba(127, 163, 196, 0.1) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(180deg, rgba(127, 163, 196, 0.1) 0 1px, transparent 1px 56px);
+}
+
+/* Barra de cima e menu */
+header { background: #060d16; backdrop-filter: none; border-bottom: 1px solid color-mix(in srgb, var(--clube) 70%, var(--linha)); box-shadow: 0 1px 14px color-mix(in srgb, var(--clube) 26%, transparent); }
+.tablet .nav-jogo, .fone .nav-jogo { background: #060d16; border-color: var(--linha); }
+@media (max-width: 760px) { .nav-jogo { background: #060d16; } }
+.nav-jogo svg { stroke-width: 1.6; }
+.nav-jogo button.ativa svg { stroke: var(--marca); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--marca) 70%, transparent)); }
+
+/* Painéis: fio de luz em cima */
+.card, .time-card, .resultado-topo, .entrada-painel, .bem, .cartao-venda, .clube-sorteado, .salvo {
+  background: linear-gradient(180deg, rgba(20, 36, 54, 0.9), rgba(10, 20, 32, 0.94) 80px); border: 1px solid var(--linha); border-radius: 10px;
+}
+.card, .resultado-topo { position: relative; }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--borda-luz); pointer-events: none; }
+.card.vitrine, .card.carteira { border-top: 1px solid var(--linha); }
+.card.vitrine::before { height: 2px; background: linear-gradient(90deg, var(--marca), transparent 75%); }
+.card.carteira::before { height: 2px; background: linear-gradient(90deg, var(--bom), transparent 75%); }
+.time-card::before, .resultado-topo::before { height: 2px; }
+.time-card::before { box-shadow: 0 0 16px 2px var(--deles); } .time-card.meu::before { box-shadow: 0 0 16px 2px var(--meu); }
+.grade > .card:hover { transform: none; box-shadow: none; border-color: #2b4661; }
+dialog#janela { background: linear-gradient(180deg, #13233a, #0a1420 120px); border: 1px solid #2b4661; border-top: 2px solid var(--clube); }
+dialog#janela::backdrop { background: rgba(2, 6, 11, 0.74); }
+.fone .janela-topo { background: #101e31; }
+.heroi { border-radius: 10px; box-shadow: none; }
+.heroi-texto { background: linear-gradient(180deg, transparent, rgba(5, 11, 19, 0.72) 34%, rgba(5, 11, 19, 0.95) 80%); }
+.heroi-texto > p:first-child { text-shadow: 0 0 6px #000, 0 0 14px #000; }
+.cena { background: radial-gradient(80% 70% at 50% 60%, color-mix(in srgb, var(--clube) 20%, #0b1a2b), #050b13 80%); }
+tr.titular { background: rgba(127, 163, 196, 0.1); }
+
+/* Botões: o dourado cheio fica para a ação principal; escolha marcada acende */
+button { background: rgba(127, 163, 196, 0.08); border-color: #2a425a; border-radius: 7px; }
+button.primario { background: var(--marca); border-color: var(--marca); box-shadow: 0 0 18px color-mix(in srgb, var(--marca) 30%, transparent); }
+button.primario:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 0 8px color-mix(in srgb, var(--marca) 30%, transparent); }
+button.primario:disabled { box-shadow: none; }
+.linha-negocio button.primario, .cartao-venda button.primario, .b-comprar {
+  background: color-mix(in srgb, var(--marca) 12%, transparent); color: var(--marca); border: 1px solid var(--marca); box-shadow: none;
+}
+.segmentado { background: #060d16; border-color: #2a425a; }
+.segmentado button.ativo, .escolhas button.ativo, .cena-botoes button.ativo {
+  background: color-mix(in srgb, var(--marca) 15%, #0a1420); color: var(--marca); box-shadow: inset 0 -2px 0 var(--marca); border-color: var(--marca);
+}
+.escolha.ativo, .modo.ativo { box-shadow: 0 0 0 1px var(--marca), 0 0 18px color-mix(in srgb, var(--marca) 22%, transparent); }
+nav button, .peca, button.link, .menu-jogo .menu-op.principal, .cv-nome { background: none; }
+.menu-jogo .menu-op.principal { background: var(--marca); }
+select, input[type=text], input[type=search], input[type=number] { background: #07101b; border-color: #2a425a; }
+.dica { background: rgba(127, 163, 196, 0.1); }
+.dica.ativa { background: color-mix(in srgb, var(--marca) 15%, #0a1420); color: var(--marca); box-shadow: inset 2px 0 0 var(--marca); }
+.dica.ativa button { color: var(--marca); }
+.dica.erro { background: var(--zona-cai); }
+.aviso-oferta { background: #0d1a2a; border-color: color-mix(in srgb, var(--marca) 65%, transparent); }
+
+/* Etapas do dia de jogo */
+.passos li.feito button span { background: color-mix(in srgb, var(--marca) 16%, #0a1420); color: var(--marca); }
+.tablet .passos li.atual button, .fone .passos li.atual button { box-shadow: inset 0 0 0 1px var(--marca), 0 0 16px color-mix(in srgb, var(--marca) 22%, transparent); }
+.tablet .dia-nav, .fone .dia-nav { background: #081220; }
+
+/* Medidores: fio de luz com a ponta acesa */
+.barra, .dupla, .fontes i, .setor-barra { background: rgba(127, 163, 196, 0.16); }
+.barra { height: 5px; } .dupla { height: 6px; } .setor-barra { height: 6px; }
+.barra > i { box-shadow: 0 0 8px rgba(255, 255, 255, 0.18); }
+.setor-barra i { background: linear-gradient(90deg, color-mix(in srgb, var(--deles) 30%, transparent), var(--deles) 88%, #fff); }
+.setor-barra.meu i { background: linear-gradient(270deg, color-mix(in srgb, var(--meu) 30%, transparent), var(--meu) 88%, #fff); }
+.momento { background: #060d16; }
+.momento i { border-radius: 1px; }
+
+/* ================= Campo em luz ================= */
+.campo2d {
+  border-color: #081421; border-radius: 10px;
+  background: radial-gradient(75% 80% at 50% 50%, #11283c, #0a1826 60%, #081421); box-shadow: 0 0 0 1px #2a425a;
+}
+.linhas g { stroke: #a9c8e4; stroke-width: 0.26; }
+.linhas .halo { stroke: rgba(110, 170, 225, 0.17); stroke-width: 1.3; }
+.linhas .rede { stroke: var(--marca); stroke-width: 0.12; }
+.linhas .trave { stroke: var(--marca); stroke-width: 0.42; }
+.linhas .malha { stroke: rgba(150, 190, 225, 0.34); stroke-width: 0.3; stroke-linecap: round; }
+.linhas .cheio { fill: #dcebf8; }
+.elos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.elos path { fill: none; stroke: var(--marca); stroke-opacity: 0.38; stroke-width: 1.2; }
+.campo2d:has(.andando) .elos { opacity: 0.2; }
+.peca em { text-shadow: 0 0 4px #050b13, 0 1px 3px #000; }
+.campo-luz { position: absolute; z-index: 1; pointer-events: none; }
+
+/* Partida ao vivo: cada jogador é um ponto aceso no campo */
+.placar-vivo { background: linear-gradient(180deg, #0f1e30, #081220); border-color: #2a425a; box-shadow: none; }
+.relogio { text-shadow: 0 0 12px color-mix(in srgb, var(--marca) 60%, transparent); }
+.jog { --time: var(--deles); } .jog.meu { --time: var(--meu); }
+.jog b { border-width: 2px; box-shadow: 0 0 0 1.5px #081421, 0 0 0 3px var(--time), 0 0 14px 2px color-mix(in srgb, var(--time) 55%, transparent); }
+.jog.com-bola b { box-shadow: 0 0 0 1.5px #081421, 0 0 0 3.5px #fff, 0 0 22px 5px color-mix(in srgb, var(--time) 80%, #fff); }
+.jog em { background: rgba(5, 11, 19, 0.88); }
+.com-luz .bola i { visibility: hidden; }
+.lance { background: #0d1a2a; border-color: #2a425a; }
+.lance.gol { box-shadow: 0 0 40px color-mix(in srgb, var(--marca) 45%, transparent); }
+.vivo-palco:not([data-visao="campo"]) .vivo-visao { background: #0a1420; }
+.plantao { background: #0d1a2a; }
+@media (max-width: 760px) { .troca-lista.folha { background: #0d1a2a; } }
+@media (orientation: landscape) { .fone .placar-vivo { background: none; } .fone .troca-lista.folha { background: none; } }
+@media (orientation: portrait) { .fone .int-topo { background: #050b13; } }
+.fone .intervalo-painel::before { display: none; }
+.tablet .painel-escala::before, .fone .painel-escala::before { display: none; }

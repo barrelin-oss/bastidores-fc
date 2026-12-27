@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Bastidores FC — uso privado, estudo. Não distribuir. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bastidores FC">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="icon" href="icones/icone-180.png">
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bastidores FC</title>
+  <link rel="stylesheet" href="css/estilo.css?v=21">
+  <link rel="stylesheet" href="css/luz.css?v=21">
+  <script>
+    // iPad e outros tablets de toque ganham o layout próprio (css: html.tablet). O Safari do iPad se apresenta como Mac.
+    // Celulares ganham html.fone. Um nunca recebe as regras do outro.
+    if (navigator.maxTouchPoints > 1) document.documentElement.classList.add(Math.min(screen.width, screen.height) >= 700 ? "tablet" : "fone");
+  </script>
+</head>
+<body>
+  <header id="topo" hidden>
+    <div class="marca">Bastidores FC</div>
+    <div id="topo-escudo"></div>
+    <div id="topo-clube"></div>
+    <div id="topo-data"></div>
+    <button id="topo-bolso" title="Seu dinheiro: ver e usar"></button>
+    <button id="btn-avancar" class="primario"></button>
+  </header>
+  <nav id="abas" class="nav-jogo" hidden>
+    <button data-aba="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Início<b class="contagem" hidden></b></button>
+    <button data-aba="elenco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 6 2 11l3 2 1-1v8h12v-8l1 1 3-2-2-5-4-2c-1 2-7 2-8 0z"/></svg>Elenco</button>
+    <button data-aba="mercado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Mercado</button>
+    <button data-aba="clube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5v7c0 5 4 8 7 9 3-1 7-4 7-9V5z"/></svg>Clube</button>
+    <button data-aba="tabelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>Tabelas</button>
+    <button data-aba="arquivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6l2 2h8v11H4z"/></svg>Arquivo</button>
+  </nav>
+  <div id="sem-salvar" role="alert" hidden></div>
+  <div id="offline" role="status" hidden></div>
+  <main id="tela"></main>
+  <div id="avisos" role="status" aria-label="Avisos de ofertas"></div>
+  <dialog id="janela"></dialog>
+  <footer>Projeto de estudo, sem vínculo com clubes, jogadores ou competições. Os escudos são marcas dos clubes. Boatos, subornos e escândalos são ficção. Elencos da Série A como no fim de 2025; os demais jogadores, árbitros e técnicos são fictícios.</footer>
+
+  <script src="data/brasil/base.js?v=21"></script>
+  <script src="data/brasil/elencos-2025.js?v=21"></script>
+  <script src="data/brasil/formatos.js?v=21"></script>
+  <script src="data/brasil/escudos.js?v=21"></script>
+  <script src="data/brasil/cores.js?v=21"></script>
+  <script src="data/brasil/fotos-estadios.js?v=21"></script>
+  <script src="vendor/three/three.min.js?v=21"></script>
+  <script src="js/rng.js?v=21"></script>
+  <script src="js/nomes.js?v=21"></script>
+  <script src="data/posicoes.js?v=21"></script>
+  <script src="js/posicoes.js?v=21"></script>
+  <script src="js/elenco.js?v=21"></script>
+  <script src="js/partida.js?v=21"></script>
+  <script src="js/temporada.js?v=21"></script>
+  <script src="js/bastidores.js?v=21"></script>
+  <script src="js/stjd.js?v=21"></script>
+  <script src="data/mundo.js?v=21"></script>
+  <script src="js/mundo.js?v=21"></script>
+  <script src="js/pessoas.js?v=21"></script>
+  <script src="js/carreira.js?v=21"></script>
+  <script src="js/estadio.js?v=21"></script>
+  <script src="js/tecnico.js?v=21"></script>
+  <script src="js/treino.js?v=21"></script>
+  <script src="js/escola.js?v=21"></script>
+  <script src="js/negocios.js?v=21"></script>
+  <script src="js/banco.js?v=21"></script>
+  <script src="data/continentais.js?v=21"></script>
+  <script src="js/continentais.js?v=21"></script>
+  <script src="data/copa.js?v=21"></script>
+  <script src="js/torneios.js?v=21"></script>
+  <script src="js/ligas-fora.js?v=21"></script>
+  <script src="js/niveis.js?v=21"></script>
+  <script src="js/regras.js?v=21"></script>
+  <script src="js/salvos.js?v=21"></script>
+  <script src="js/offline.js?v=21"></script>
+  <script src="js/ui.js?v=21"></script>
+  <script src="js/entrada.js?v=21"></script>
+  <script src="js/tabela.js?v=21"></script>
+  <script src="js/rodada.js?v=21"></script>
+  <script src="data/brasil/formas-estadios.js?v=21"></script>
+  <script src="js/abertura.js?v=21"></script>
+  <script src="js/cena3d.js?v=21"></script>
+  <script src="js/telas-continentais.js?v=21"></script>
+  <script src="js/telas-mundo.js?v=21"></script>
+  <script src="js/campo-luz.js?v=21"></script>
+  <script src="js/diadejogo.js?v=21"></script>
+  <script src="js/main.js?v=21"></script>
+</body>
+</html>
